@@ -4,6 +4,7 @@ import config;
 import app.util;
 import fonts.imtip;
 import win.ui;
+import console;
 /*DSG{{*/
 var frmSetting = win.form(cls="IMTIP_SETTING_FORM";text="ImTip -  输入提示配置方案";right=855;bottom=690;bgcolor=16777215;border="dialog frame";exmode="none";max=false;min=false;mode="popup")
 frmSetting.add(
@@ -550,14 +551,17 @@ frmSetting.importStyle = function(cfg){
 		
 		var langChar;
 		var userLangId = ::Kernel32.GetUserDefaultLangID();
+		console.logPause("1 ::Kernel32.GetUserDefaultLangID()", userLangId);
 		if(userLangId == 0x804
 			|| userLangId = 0x404/*zh-TW*/
 			|| userLangId = 0x0C04/*zh-HK*/ 
 			|| userLangId = 0x1404/*zh-MO*/
 			|| userLangId = 0x1004/*zh-SG*/){
+			console.logPause("1 true");
 			langChar = cfg.tipChars[userLangId] || cfg.tipChars[0x804] || cfg.tipChars.lang;
 		}
 		else {
+			console.logPause("1 false");
 			langChar = cfg.tipChars[0x804] || cfg.tipChars.lang;
 		} 
 		
@@ -832,15 +836,18 @@ frmSetting.exportStyle = function(){
 	
 	var langChar = unescapeIcon(frmSetting.editCharsLang.text);
 	var userLangId = ::Kernel32.GetUserDefaultLangID();
+	console.logPause("2 ::Kernel32.GetUserDefaultLangID()", userLangId);
 	if(userLangId == 0x804 
 		|| userLangId = 0x404/*zh-TW*/
 		|| userLangId = 0x0C04/*zh-HK*/ 
 		|| userLangId = 0x1404/*zh-MO*/
 		|| userLangId = 0x1004/*zh-SG*/){
+		console.logPause("2 true");
 		cfg.tipChars[0x804] = langChar;
 		cfg.tipChars[userLangId] = langChar; 
 	}
 	else {
+		console.logPause("2 false");
 		cfg.tipChars[0x804] = langChar;
 	} 
 	
@@ -1641,15 +1648,18 @@ var onTipCharsChange = function(){
 	
 	var langChar = unescapeIcon(frmSetting.editCharsLang.text);
 	var userLangId = ::Kernel32.GetUserDefaultLangID();
+	console.logPause("3 ::Kernel32.GetUserDefaultLangID()", userLangId);
 	if(userLangId == 0x804 
 		|| userLangId = 0x404/*zh-TW*/
 		|| userLangId = 0x0C04/*zh-HK*/ 
 		|| userLangId = 0x1404/*zh-MO*/
 		|| userLangId = 0x1004/*zh-SG*/){
+		console.logPause("3 true");
 		imeBar.tipChars[0x804] = langChar;
 		imeBar.tipChars[userLangId] = langChar; 
 	}
 	else {
+		console.logPause("3 false");
 		imeBar.tipChars[0x804] = langChar; 
 	} 
 	
